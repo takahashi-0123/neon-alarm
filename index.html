@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neon Alarm</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Animated background blobs -->
+  <div class="bg-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo">
+        <span class="logo-icon">⏰</span>
+        <span class="logo-text">Neon Alarm</span>
+      </div>
+    </header>
+
+    <!-- Clock Section -->
+    <section class="clock-section">
+      <div class="clock-card glass-card">
+        <div class="clock-display" id="clockDisplay">00:00:00</div>
+        <div class="clock-date" id="clockDate">Loading...</div>
+        <div class="clock-ampm" id="clockAmPm"></div>
+      </div>
+    </section>
+
+    <!-- Add Alarm Section -->
+    <section class="add-alarm-section">
+      <div class="glass-card add-alarm-card">
+        <h2 class="section-title">
+          <span class="title-icon">+</span>
+          新しいアラーム
+        </h2>
+        <div class="add-alarm-form">
+          <div class="input-group">
+            <label class="input-label">時刻</label>
+            <input
+              type="time"
+              id="alarmTimeInput"
+              class="time-input glass-input"
+              value="07:00"
+            >
+          </div>
+          <div class="input-group">
+            <label class="input-label">ラベル</label>
+            <input
+              type="text"
+              id="alarmLabelInput"
+              class="text-input glass-input"
+              placeholder="モーニングアラーム..."
+              maxlength="30"
+            >
+          </div>
+          <button class="add-btn neon-btn" id="addAlarmBtn">
+            <span class="btn-icon">＋</span>
+            追加する
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Alarm List Section -->
+    <section class="alarm-list-section">
+      <div class="glass-card alarm-list-card">
+        <h2 class="section-title">
+          <span class="title-icon">🔔</span>
+          アラーム一覧
+          <span class="alarm-count" id="alarmCount">0</span>
+        </h2>
+        <div class="alarm-list" id="alarmList">
+          <div class="empty-state" id="emptyState">
+            <div class="empty-icon">🌙</div>
+            <p>アラームがないで<br><small>上のフォームから追加してみてや！</small></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Alarm Firing Modal -->
+  <div class="alarm-modal" id="alarmModal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content glass-card alarm-firing">
+      <div class="alarm-pulse-ring"></div>
+      <div class="alarm-pulse-ring delay-1"></div>
+      <div class="alarm-pulse-ring delay-2"></div>
+      <div class="firing-icon">⏰</div>
+      <div class="firing-time" id="firingTime">00:00</div>
+      <div class="firing-label" id="firingLabel">アラーム</div>
+      <div class="modal-actions">
+        <button class="modal-btn snooze-btn" id="snoozeBtn">
+          <span>💤</span> スヌーズ (5分)
+        </button>
+        <button class="modal-btn dismiss-btn" id="dismissBtn">
+          <span>✕</span> 止める
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
